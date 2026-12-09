@@ -3,6 +3,8 @@ from __future__ import annotations
 import json
 import logging
 import os
+import tempfile
+import threading
 import time
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -20,16 +22,26 @@ from app.rag.vector_store import VectorStore
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("backend")
 
+IS_VERCEL = bool(os.environ.get("VERCEL"))
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 KNOWLEDGE_DIR = str(BACKEND_DIR / "knowledge")
-CACHE_PATH = str(BACKEND_DIR / ".cache" / "embeddings.json")
 
-# Module-level singletons populated at startup
+
+def _resolve_cache_path(backend_dir: Path) -> str:
+    if IS_VERCEL or not os.access(backend_dir, os.W_OK):
+        return str(Path(tempfile.gettempdir()) / "portfolio_rag_cache" / "embeddings.json")
+    return str(backend_dir / ".cache" / "embeddings.json")
+
+
+CACHE_PATH = _resolve_cache_path(BACKEND_DIR)
+
+# Module-level singletons populated at startup (local) or lazily on first chat (serverless)
 vector_store: VectorStore | None = None
 retriever: Retriever | None = None
 generator: Generator | None = None
 indexed_chunks: list = []
 startup_time = 0.0
+_index_lock = threading.Lock()
 
 
 def _build_index():
@@ -49,9 +61,18 @@ def _build_index():
     logger.info("Indexed %d chunks in %.2f ms (mode=%s)", len(chunks), startup_time, vector_store.mode)
 
 
+def _ensure_index():
+    if retriever is not None and generator is not None:
+        return
+    with _index_lock:
+        if retriever is None or generator is None:
+            _build_index()
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    _build_index()
+    if not IS_VERCEL:
+        _ensure_index()
     yield
 
 
@@ -88,10 +109,15 @@ def root_health():
 
 @app.get("/api/health", response_model=HealthResponse)
 def health():
+    mode = (
+        vector_store.mode
+        if vector_store
+        else ("hybrid" if settings.GEMINI_API_KEY else "bm25_only")
+    )
     return HealthResponse(
         status="ok",
         indexed_chunks=len(indexed_chunks),
-        embedding_mode=vector_store.mode if vector_store else "bm25_only",
+        embedding_mode=mode,
         chat_model=settings.GEMINI_CHAT_MODEL,
     )
 
@@ -108,6 +134,8 @@ def reindex():
 
 @app.post("/api/chat")
 async def chat(request: ChatRequest):
+    _ensure_index()
+
     async def event_stream():
         if retriever is None or generator is None:
             yield 'data: {"type":"error","message":"RAG index not ready"}\n\n'

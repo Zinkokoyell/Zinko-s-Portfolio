@@ -30,7 +30,10 @@ class VectorStore:
         self._cache_dirty = False
 
         if self.cache_path.parent:
-            self.cache_path.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                self.cache_path.parent.mkdir(parents=True, exist_ok=True)
+            except OSError as exc:
+                logger.warning("Could not create cache directory %s: %s", self.cache_path.parent, exc)
         self._load_cache()
 
         if api_key:
@@ -58,8 +61,12 @@ class VectorStore:
         if not self._cache_dirty:
             return
         try:
+            if self.cache_path.parent:
+                self.cache_path.parent.mkdir(parents=True, exist_ok=True)
             self.cache_path.write_text(json.dumps(self._cache), encoding="utf-8")
             self._cache_dirty = False
+        except OSError as exc:  # pragma: no cover
+            logger.warning("Could not persist embedding cache (OSError): %s", exc)
         except Exception as exc:  # pragma: no cover
             logger.warning("Could not persist embedding cache: %s", exc)
 
