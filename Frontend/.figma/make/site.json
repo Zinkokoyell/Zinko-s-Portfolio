@@ -1,0 +1,10 @@
+{
+  "description": "Explore a full-stack developer and AI engineer’s projects, skills, and availability, or ask an AI assistant questions about their work.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

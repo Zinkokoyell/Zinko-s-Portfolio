@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
+  <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="8.5" fill="#0A0A0C" stroke="rgba(255, 255, 255, 0.16)" stroke-width="1.2" />
+  <g transform="translate(2, 2)">
+    <!-- Top antenna pin -->
+    <path d="M16 5.2V2.7" stroke="rgba(255, 255, 255, 0.88)" stroke-linecap="round" stroke-width="1.5" />
+    <circle cx="16" cy="2.2" r="1.1" fill="#D98A3C" />
+
+    <!-- Rounded dome head -->
+    <path d="M9 15.4V12.2a7 7 0 0 1 14 0v3.2Z" stroke="#F5F5F7" stroke-linejoin="round" stroke-width="1.5" />
+
+    <!-- Cyclops optic lens with warm amber/rust accent -->
+    <circle cx="16" cy="11" r="2.75" stroke="#D98A3C" stroke-width="1.5" />
+    <circle cx="16" cy="11" r="1" fill="#C85A48" />
+
+    <!-- Segmented neck collar -->
+    <rect x="13" y="15.4" width="6" height="2.8" rx="0.75" stroke="rgba(255, 255, 255, 0.85)" stroke-width="1.5" />
+    <line x1="13.5" y1="16.8" x2="18.5" y2="16.8" stroke="rgba(255, 255, 255, 0.45)" stroke-width="1.2" />
+
+    <!-- Cylindrical torso -->
+    <rect x="10" y="18.2" width="12" height="11.3" rx="2.4" stroke="#F5F5F7" stroke-width="1.5" />
+
+    <!-- Warm amber/rust chest stripe & subtle lower band -->
+    <line x1="12" y1="22" x2="20" y2="22" stroke="#D98A3C" stroke-linecap="round" stroke-width="1.5" />
+    <line x1="12" y1="25.6" x2="20" y2="25.6" stroke="rgba(255, 255, 255, 0.45)" stroke-linecap="round" stroke-width="1.2" />
+
+    <!-- Compact mechanical shoulder caps -->
+    <path d="M10 19.6H7.8a1.4 1.4 0 0 0-1.4 1.4v2.6a1.4 1.4 0 0 0 1.4 1.4H10" stroke="rgba(255, 255, 255, 0.85)" stroke-linejoin="round" stroke-width="1.5" />
+    <path d="M22 19.6h2.2a1.4 1.4 0 0 1 1.4 1.4v2.6a1.4 1.4 0 0 1-1.4 1.4H22" stroke="rgba(255, 255, 255, 0.85)" stroke-linejoin="round" stroke-width="1.5" />
+  </g>
+</svg>

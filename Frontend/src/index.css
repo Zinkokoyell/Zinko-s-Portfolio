@@ -1,0 +1,115 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import "tailwindcss";
+@import "./styles/liquid-glass.css";
+
+:root {
+  font-family: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #fff;
+  background: #06080d;
+  font-synthesis: none;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  max-width: 100%;
+  overflow-x: clip;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html,
+body,
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    min-width: 320px;
+    min-height: 100svh;
+    height: auto;
+    background: #06080d;
+  }
+
+  body,
+  #root {
+    overflow-x: clip;
+  }
+
+  body {
+    background: #06080d;
+    overflow-wrap: break-word;
+  }
+
+  #root {
+    background: transparent;
+  }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    color: inherit;
+    cursor: pointer;
+  }
+}
+
+.editorial-section {
+  scroll-margin-top: clamp(80px, 10vw, 96px);
+}
+
+.portfolio-editorial-flow {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: calc(1120px + 2 * clamp(18px, 4.5vw, 64px));
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 48px) clamp(18px, 4.5vw, 64px) clamp(84px, 10vw, 140px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(64px, 9vw, 128px);
+  background: transparent;
+}
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100svh;
+  height: auto;
+  background: transparent;
+  overflow-x: clip;
+}
+
+.hero-stage {
+  z-index: 1;
+  height: 100svh;
+  min-height: 100svh;
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

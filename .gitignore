@@ -1,0 +1,21 @@
+# Environment variables & secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+
+# Python virtual environments, bytecode & RAG cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+Backend/.cache/
+
+# Node & build outputs
+node_modules/
+dist/
+Frontend/dist/
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+*.log
