@@ -76,7 +76,7 @@ export function CommandPalette({
     };
   }, [onToggle]);
 
-  // Body scroll lock & input focus management while open
+  // Input focus & query state management while open (scroll lock is coordinated in App.tsx)
   useEffect(() => {
     if (!isOpen) {
       setQuery("");
@@ -86,16 +86,12 @@ export function CommandPalette({
       return;
     }
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
     const focusRaf = window.requestAnimationFrame(() => {
       inputRef.current?.focus();
     });
 
     return () => {
       window.cancelAnimationFrame(focusRaf);
-      document.body.style.overflow = previousOverflow;
     };
   }, [isOpen]);
 
@@ -109,9 +105,7 @@ export function CommandPalette({
         keywords: "ai twin chat rag assistant ask",
         run: () => {
           onClose();
-          window.requestAnimationFrame(() => {
-            onOpenChat();
-          });
+          onOpenChat();
         },
       },
       {
