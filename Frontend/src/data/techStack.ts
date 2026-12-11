@@ -8,7 +8,7 @@ import type { TechStackLayer } from "@/types/portfolio";
 export const TECH_STACK_LAYERS: readonly TechStackLayer[] = [
   {
     code: "01",
-    label: "AI, ML & VISION",
+    label: "AI, ML & Vision",
     items: [
       "Python",
       "PyTorch",
@@ -23,7 +23,7 @@ export const TECH_STACK_LAYERS: readonly TechStackLayer[] = [
   },
   {
     code: "02",
-    label: "BACKEND & APIS",
+    label: "Backend & APIs",
     items: [
       "FastAPI",
       "Java Spring Boot",
@@ -35,7 +35,7 @@ export const TECH_STACK_LAYERS: readonly TechStackLayer[] = [
   },
   {
     code: "03",
-    label: "FRONTEND & 3D",
+    label: "Frontend & 3D",
     items: [
       "React",
       "TypeScript",
@@ -49,7 +49,7 @@ export const TECH_STACK_LAYERS: readonly TechStackLayer[] = [
   },
   {
     code: "04",
-    label: "TOOLING & DEPLOY",
+    label: "Tooling & Deploy",
     items: [
       "Git",
       "GitHub",

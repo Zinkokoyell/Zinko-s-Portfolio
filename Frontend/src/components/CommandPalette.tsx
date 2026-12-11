@@ -141,7 +141,7 @@ export function CommandPalette({
         id: "nav-hero",
         group: "SECTIONS",
         label: "Hero / Stage",
-        hint: "00 // INDEX",
+        hint: "00 Index",
         keywords: "hero stage index home 3d robot",
         run: () => {
           onClose();
@@ -152,7 +152,7 @@ export function CommandPalette({
         id: "nav-work",
         group: "SECTIONS",
         label: "Work / Projects",
-        hint: "01 // EXPERIENCE",
+        hint: "01 Experience",
         keywords: "work projects mictdc e-token transcript",
         run: () => {
           onClose();
@@ -163,7 +163,7 @@ export function CommandPalette({
         id: "nav-ai-lab",
         group: "SECTIONS",
         label: "AI Lab",
-        hint: "02 // AI LAB",
+        hint: "02 AI Lab",
         keywords: "ai lab yolo water quality summarizer ml",
         run: () => {
           onClose();
@@ -174,7 +174,7 @@ export function CommandPalette({
         id: "nav-about",
         group: "SECTIONS",
         label: "About",
-        hint: "03 // PROFILE",
+        hint: "03 Profile",
         keywords: "about info profile stack education ucstgi",
         run: () => {
           onClose();
@@ -185,7 +185,7 @@ export function CommandPalette({
         id: "nav-contact",
         group: "SECTIONS",
         label: "Contact",
-        hint: "04 // CONTACT",
+        hint: "04 Contact",
         keywords: "contact email phone reach",
         run: () => {
           onClose();
@@ -367,7 +367,7 @@ export function CommandPalette({
               <kbd className="cmd-palette-keycap">ESC</kbd> Close
             </span>
           </div>
-          <span className="cmd-palette-status">ZK // COMMAND INDEX</span>
+          <span className="cmd-palette-status">ZK · Command Index</span>
         </footer>
       </div>
     </div>

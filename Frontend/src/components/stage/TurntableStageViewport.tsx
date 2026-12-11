@@ -230,7 +230,7 @@ export function TurntableStageViewport({
       </Canvas>
 
       <div className="stage-label" aria-hidden="true">
-        [ 360° STAGE // DRAG TO ROTATE ]
+        360° Stage · Drag to rotate
       </div>
     </section>
   );

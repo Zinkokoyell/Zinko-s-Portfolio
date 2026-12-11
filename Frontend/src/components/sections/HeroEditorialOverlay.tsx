@@ -56,7 +56,10 @@ export function HeroEditorialOverlay() {
       >
         <div className="editorial-slide-stack">
           <div key={activeIndex} className="editorial-slide">
-            <p className="micro-tag">{activeSlide.microTag}</p>
+            <p className="micro-tag">
+              <span className="micro-tag-index">{activeSlide.indexLabel}</span>
+              <span className="micro-tag-label">{activeSlide.microTag}</span>
+            </p>
             <div className="title-rule" />
             <h1 id="hero-title">
               {activeSlide.headlineLines[0]}
@@ -101,8 +104,9 @@ export function HeroEditorialOverlay() {
         16.84° N, 96.17° E&nbsp;&nbsp;—&nbsp;&nbsp;OPEN TO ROLES
       </div>
 
-      <div className="scroll-cue" aria-hidden="true" style={{ whiteSpace: 'nowrap', bottom: '24px', left: '50%', transform: 'translateX(-50%)', position: 'absolute', pointerEvents: 'none' }}>
-        <span>01 // SCROLL TO EXPLORE WORK</span>
+      <div className="scroll-cue" aria-hidden="true">
+        <span className="scroll-cue-rule" />
+        <span>Scroll to explore</span>
       </div>
     </>
   );

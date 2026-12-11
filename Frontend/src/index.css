@@ -11,7 +11,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 96px;
+  scroll-padding-top: 0;
   max-width: 100%;
   overflow-x: clip;
   overflow-y: auto;
@@ -73,7 +73,13 @@ body::-webkit-scrollbar,
 }
 
 .editorial-section {
-  scroll-margin-top: clamp(80px, 10vw, 96px);
+  scroll-margin-top: 84px;
+}
+
+@media (max-width: 640px) {
+  .editorial-section {
+    scroll-margin-top: 108px;
+  }
 }
 
 .portfolio-editorial-flow {

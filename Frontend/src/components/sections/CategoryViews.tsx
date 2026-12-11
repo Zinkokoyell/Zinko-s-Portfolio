@@ -9,7 +9,7 @@ const EMAIL_ADDRESS =
   CONTACT_ITEMS.find((item) => item.title === "Email")?.summary ?? "zinkokoyell@gmail.com";
 
 function Section({ id, index, label, children }: { id: string; index: string; label: string; children: React.ReactNode }) {
-  return <section id={id} className="editorial-section"><header className="editorial-section-header"><div className="section-index-label"><span className="section-index">{index}</span><span className="section-divider"/><span className="section-label">// {label}</span></div></header>{children}</section>;
+  return <section id={id} className="editorial-section"><header className="editorial-section-header"><div className="section-index-label"><span className="section-index">{index}</span><span className="section-divider"/><span className="section-label">{label}</span></div></header>{children}</section>;
 }
 
 export function CategoryViews({ onOpenChat }: CategoryViewsProps) {
@@ -41,10 +41,10 @@ export function CategoryViews({ onOpenChat }: CategoryViewsProps) {
   };
   return <>
     <main className="portfolio-editorial-flow">
-      <Section id="work" index="01" label="EXPERIENCE">
+      <Section id="work" index="01" label="Experience">
         <article className="spec-sheet-card">
           <div>
-            <p className="spec-kicker">MICTDC // Full-Stack Web Developer Intern</p>
+            <p className="spec-kicker">MICTDC · Full-Stack Web Developer Intern</p>
             <h2>{work.title}</h2>
             <p>{work.summary}</p>
             <ul>
@@ -69,7 +69,7 @@ export function CategoryViews({ onOpenChat }: CategoryViewsProps) {
           </div>
         </article>
       </Section>
-      <Section id="ai-lab" index="02" label="AI LAB">
+      <Section id="ai-lab" index="02" label="AI Lab">
         <div className="editorial-index-list">
           {AI_LAB_PROJECTS.map((p, i) => (
             <article className="editorial-index-row" key={p.id}>
@@ -80,10 +80,10 @@ export function CategoryViews({ onOpenChat }: CategoryViewsProps) {
           ))}
         </div>
       </Section>
-      <Section id="info" index="03" label="PROFILE & STACK">
+      <Section id="info" index="03" label="Profile & Stack">
         <div className="info-matrix-grid">
           <article className="education-panel">
-            <p className="spec-kicker">EDUCATION // {education.year}</p>
+            <p className="spec-kicker">Education · {education.year}</p>
             <h3>{education.title}</h3>
             <p>{education.summary}</p>
             <div className="editorial-row-tags">{education.stack.map((t) => <span key={t}>{t}</span>)}</div>
@@ -98,7 +98,7 @@ export function CategoryViews({ onOpenChat }: CategoryViewsProps) {
         </div>
 
         <div className="tech-stack-sheet" aria-labelledby="tech-stack-heading">
-          <p className="spec-kicker" id="tech-stack-heading">TECHNICAL STACK // LAYERED ARCHITECTURE</p>
+          <p className="spec-kicker" id="tech-stack-heading">Technical Stack · Layered Architecture</p>
           <div className="tech-stack-grid" role="table">
             {TECH_STACK_LAYERS.map((layer) => (
               <div className="tech-stack-row" key={layer.code} role="row">
@@ -119,11 +119,11 @@ export function CategoryViews({ onOpenChat }: CategoryViewsProps) {
           </div>
         </div>
       </Section>
-      <Section id="contact" index="04" label="CONTACT">
+      <Section id="contact" index="04" label="Contact">
         <div className="contact-directory">
           <div>
             <div className="availability-status-strip" role="status">
-              [ STATUS // OPEN TO AI &amp; FULL-STACK ROLES ]
+              Available · Open to AI &amp; Full-Stack Roles
             </div>
             <h3>Let’s build something thoughtful.</h3>
             <p>Interested in full-stack development, applied AI, and meaningful software.</p>

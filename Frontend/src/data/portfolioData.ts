@@ -9,30 +9,30 @@ export const HERO_EDITORIAL_SLIDES: readonly HeroEditorialSlide[] = [
   {
     id: "portfolio-index",
     indexLabel: "01",
-    microTag: "FIG. 01 // ZIN KO — PORTFOLIO INDEX",
+    microTag: "Portfolio Index",
     headlineLines: ["Zin Ko's", "Portfolio."],
-    subSpec: "FULL-STACK DEVELOPER / AI SYSTEMS ENGINEER",
+    subSpec: "Full-Stack Developer · AI Systems Engineer",
   },
   {
     id: "full-stack",
     indexLabel: "02",
-    microTag: "FIG. 02 // END-TO-END ENGINEERING",
+    microTag: "End-to-End Engineering",
     headlineLines: ["Full-Stack", "Developer."],
-    subSpec: "SCALABLE APIS / E-TOKEN SECURITY / MODERN UI",
+    subSpec: "Scalable APIs · E-Token Security · Modern UI",
   },
   {
     id: "ai-systems",
     indexLabel: "03",
-    microTag: "FIG. 03 // APPLIED INTELLIGENCE",
+    microTag: "Applied Intelligence",
     headlineLines: ["AI Systems", "Engineering."],
-    subSpec: "LLM ORCHESTRATION / AGENTIC WORKFLOWS / EVALS",
+    subSpec: "LLM Orchestration · Agentic Workflows · Evals",
   },
   {
     id: "full-rag",
     indexLabel: "04",
-    microTag: "FIG. 04 // RETRIEVAL ARCHITECTURE",
+    microTag: "Retrieval Architecture",
     headlineLines: ["Full RAG", "Architectures."],
-    subSpec: "VECTOR SEARCH / CONTEXT GROUNDING / LOW-LATENCY PIPELINES",
+    subSpec: "Vector Search · Context Grounding · Low-Latency Pipelines",
   },
 ];
 
